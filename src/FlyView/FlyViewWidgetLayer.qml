@@ -166,6 +166,14 @@ Item {
         property real leftEdgeCenterInset:  leftEdgeTopInset
     }
 
+    FlyViewAltitudeButtons {
+        anchors.left:           toolStrip.right
+        anchors.leftMargin:     _toolsMargin
+        anchors.verticalCenter: parent.verticalCenter
+        z:                      QGroundControl.zOrderWidgets
+        guidedController:       _guidedController
+    }
+
     VehicleWarnings {
         anchors.centerIn:   parent
         z:                  QGroundControl.zOrderTopMost

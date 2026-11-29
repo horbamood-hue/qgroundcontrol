@@ -23,6 +23,7 @@ qt_add_qml_module(FlyViewModule
         FlyViewAdditionalActionsList.qml
         FlyViewAdditionalActionsPanel.qml
         FlyViewAdditionalCustomActionsList.qml
+        FlyViewAltitudeButtons.qml
         FlyViewBottomRightRowLayout.qml
         FlyViewCustomLayer.qml
         FlyViewInsetViewer.qml
