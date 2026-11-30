@@ -34,7 +34,7 @@ LINUX_JOB: Leg = {
     "primary": True,
     "emulator": False,
     "runson_runner": "linux-x64-builder",
-    "fallback_runner": "ubuntu-latest",
+    "fallback_runner": "ubuntu-24.04",
 }
 
 MAC_JOB: Leg = {
@@ -75,6 +75,9 @@ LINUX_EMULATOR_JOB: Leg = {
 
 def build_matrix(is_pr: bool) -> list[Leg]:
     """Return the matrix include-list for the given event type."""
+    # Forks only need the installable APK, which the primary Linux leg produces.
+    if os.environ.get("GITHUB_REPOSITORY_OWNER", "mavlink") != "mavlink":
+        return [LINUX_JOB]
     legs = [LINUX_JOB, MAC_JOB, WINDOWS_JOB, LINUX_EMULATOR_JOB]
     if is_pr:
         legs.remove(WINDOWS_JOB)
